@@ -3,301 +3,271 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My ePortfolio</title>
+<title>Ryza Mae D. Martinez | ePortfolio</title>
+<meta name="description" content="ePortfolio of Ryza Mae D. Martinez, International Tourism Management student: certifications, practicum, trainings and resume.">
+<meta property="og:title" content="Ryza Mae D. Martinez | ePortfolio">
+<meta property="og:image" content="https://andongyersst-spec.github.io/eportfolio/thumbnail.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%236e1423'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23c8a45c' font-family='Georgia'%3ERM%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+:root {
+    --maroon: #800000;
+    --maroon-dark: #4d0000;
+    --gold: #FFD700;
+    --ink: #2d2a2a;
+    --shadow: 0 10px 30px rgba(77,0,0,0.10);
 }
-
-body {
-    background-color: #f5f5f5;
-    color: #333;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: linear-gradient(180deg, #fbf7f4 0%, #f3ecea 100%); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+img { max-width: 100%; }
 
 /* Navbar */
 .navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #800000;
-    padding: 15px 20px;
-    color: white;
-    position: fixed;
-    width: 100%;
-    z-index: 1000;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    display: flex; justify-content: space-between; align-items: center;
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+    padding: 12px 24px; color: #fff;
+    background: rgba(128,0,0,0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
 }
-
-.navbar .brand { font-size: 1.5rem; font-weight: 600; }
-
-.navbar ul { list-style: none; display: flex; gap: 20px; }
-
+.navbar .brand { font-size: 1.2rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.navbar ul { list-style: none; display: flex; gap: 4px; }
 .navbar ul li a {
-    text-decoration: none;
-    color: white;
-    font-weight: 500;
-    position: relative;
-    transition: 0.3s;
+    display: block; padding: 8px 12px; border-radius: 30px; white-space: nowrap;
+    color: #fff; text-decoration: none; font-size: 0.86rem; font-weight: 500; transition: 0.25s;
 }
+.navbar ul li a:hover { background: rgba(255,255,255,0.15); }
+.navbar ul li a.active-link { background: var(--gold); color: var(--maroon-dark); font-weight: 600; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+.hamburger div { width: 26px; height: 3px; border-radius: 3px; background: #fff; transition: 0.3s; }
+.hamburger.open div:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.open div:nth-child(2) { opacity: 0; }
+.hamburger.open div:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
-.navbar ul li a::after {
-    content: '';
-    display: block;
-    height: 2px;
-    width: 0;
-    background: #FFD700;
-    transition: width 0.3s;
-    position: absolute;
-    bottom: -5px;
-    left: 0;
-}
-
-.navbar ul li a:hover::after,
-.navbar ul li a.active-link::after { width: 100%; }
-
-/* Hamburger Menu */
-.hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
-.hamburger div { width: 25px; height: 3px; background-color: white; transition: 0.3s; }
-
-@media (max-width: 768px) {
-    .navbar ul {
-        position: absolute;
-        top: 60px;
-        right: -100%;
-        flex-direction: column;
-        background-color: #800000;
-        width: 200px;
-        transition: 0.3s;
-        padding: 20px;
-        border-radius: 5px;
-    }
-    .navbar ul.active { right: 10px; }
+@media (max-width: 1150px) {
     .hamburger { display: flex; }
+    .navbar ul {
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 4px; padding: 12px;
+        background: var(--maroon);
+        border-bottom: 3px solid var(--gold);
+        box-shadow: 0 12px 20px rgba(0,0,0,0.25);
+        opacity: 0; visibility: hidden; transform: translateY(-10px); transition: 0.25s;
+    }
+    .navbar ul.active { opacity: 1; visibility: visible; transform: none; }
+    .navbar ul li a { font-size: 1rem; padding: 12px 16px; }
 }
 
 /* Sections */
-section {
-    padding: 120px 20px 60px 20px;
-    min-height: calc(100vh - 60px);
-    display: none;  /* hidden by default */
-    opacity: 0;
-    transition: opacity 0.5s ease-in-out;
-}
+section { display: none; padding: 104px 16px 64px; min-height: calc(100vh - 90px); }
+section.active { display: block; animation: rise 0.6s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-section.active {
-    display: block;
-    opacity: 1;
+section > h1, #about h2 {
+    font-size: clamp(1.5rem, 4vw, 2.2rem); color: var(--maroon); text-align: center; margin-bottom: 30px; line-height: 1.3;
 }
-
-section h1 { 
-    font-size: 2rem; 
-    margin-bottom: 30px; 
-    color: #800000; 
-    text-align: center; 
+section > h1::after, #about h2::after {
+    content: ''; display: block; width: 70px; height: 4px; margin: 10px auto 0; border-radius: 4px;
+    background: linear-gradient(90deg, var(--maroon), var(--gold));
 }
+section > h2 { margin-bottom: 8px; }
 
+/* Cards */
 .card {
-    background-color: white;
-    padding: 25px;
-    margin: 20px auto;
-    border-radius: 15px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-    max-width: 800px;
-    transition: transform 0.3s, box-shadow 0.3s;
+    background: #fff; max-width: 920px; margin: 20px auto; padding: clamp(18px, 4vw, 32px);
+    border-radius: 20px; box-shadow: var(--shadow); border-top: 5px solid var(--maroon);
 }
+.card h2 { color: var(--maroon); font-size: 1.35rem; margin-bottom: 10px; }
+.card h3 { margin: 22px 0 12px; font-size: 1.05rem; padding-left: 12px; border-left: 4px solid var(--gold); }
+
+/* Photo grids */
+.gallery { width: 100%; display: grid;grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 8px; }
+.gallery figure { background: #faf6f5; border-radius: 14px; padding: 10px; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.gallery figcaption { font-size: 0.88rem; font-weight: 500; order: 2; }
+.gallery img { width: 100%; height: 300px; object-fit: contain; border-radius: 8px; }
+.gallery.photos img { height: 260px; object-fit: cover; }
+
+.zoomable { cursor: zoom-in; transition: transform 0.25s, box-shadow 0.25s; }
+.zoomable:hover, .zoomable:focus-visible { transform: scale(1.02); box-shadow: 0 8px 22px rgba(0,0,0,0.22); }
+
 /* Slideshow */
-.slideshow-container {
-    position: relative;
-    max-width: 600px;
-    margin: auto;
-}
-
-.mySlides { display: none; }
-
-.mySlides img {
-    width: 100%;
-    border-radius: 10px;
-}
-
-/* Next & previous buttons */
+.slideshow-container { position: relative; max-width: 680px; margin: 18px auto 0; border-radius: 14px; overflow: hidden; background: #1c1414; touch-action: pan-y; }
+.slideshow-container > div[class^="mySlides"] { display: none; animation: fadeIn 0.45s ease; }
+.slideshow-container > div[class^="mySlides"] img { display: block; width: 100%; height: clamp(260px, 60vw, 460px); object-fit: contain; border-radius: 0 !important; cursor: zoom-in; }
+@keyframes fadeIn { from { opacity: 0.2; } to { opacity: 1; } }
 .prev, .next {
-    cursor: pointer;
-    position: absolute;
-    top: 50%;
-    padding: 12px;
-    color: white;
-    font-weight: bold;
-    font-size: 20px;
-    transition: 0.3s;
-    border-radius: 0 3px 3px 0;
-    user-select: none;
-    background-color: rgba(0,0,0,0.5);
+    position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none;
+    background: rgba(255,255,255,0.88); color: var(--maroon); font-size: 20px; font-weight: bold; transition: 0.2s; z-index: 2;
+}
+.prev { left: 10px; } .next { right: 10px; }
+.prev:hover, .next:hover { background: var(--gold); }
+.counter { position: absolute; top: 10px; right: 10px; padding: 2px 12px; border-radius: 20px; background: rgba(0,0,0,0.65); color: #fff; font-size: 0.8rem; }
+.dots { text-align: center; margin-top: 12px; }
+.dots button { width: 10px; height: 10px; margin: 4px; border: 0; border-radius: 10px; background: #cdbcbc; cursor: pointer; transition: 0.25s; }
+.dots button.on { width: 26px; background: var(--maroon); }
+
+/* Home */
+#home { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; text-align: center; color: #fff; padding: 96px 16px 40px; }
+#home.active { display: flex; align-items: center; justify-content: center; animation: none; }
+#home img.bg-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; animation: zoom 18s ease-in-out infinite alternate; }
+@keyframes zoom { to { transform: scale(1.12); } }
+#home .overlay { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(60,0,0,0.82), rgba(0,0,0,0.45) 55%, rgba(128,0,0,0.75)); }
+#home .home-content { position: relative; max-width: 760px; display: flex; flex-direction: column; align-items: center; gap: 18px; animation: rise 0.9s ease both; }
+.eyebrow { color: var(--gold); letter-spacing: 3px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; }
+#home h1 { font-size: clamp(1.4rem, 4vw, 2.3rem); line-height: 1.4; font-weight: 600; text-shadow: 0 3px 14px rgba(0,0,0,0.5); }
+.clickable-photo img { width: min(250px, 65vw); border-radius: 16px; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 14px 34px rgba(0,0,0,0.45); transition: transform 0.3s; }
+.clickable-photo img:hover { transform: scale(1.05) rotate(-1deg); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.cta a { padding: 11px 26px; border-radius: 40px; font-weight: 600; text-decoration: none; border: 2px solid var(--gold); color: #fff; transition: 0.25s; }
+.cta a.primary { background: var(--gold); color: var(--maroon-dark); }
+.cta a:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.35); }
+
+/* Practicum text */
+.indented { text-indent: 40px; margin: 12px 0; }
+.no-indent { margin-top: 20px; text-align: center; color: var(--maroon); font-size: 1.1rem; }
+
+/* Resume */
+.resume-images { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 16px; }
+.resume-images img { width: 100%; max-width: 400px; height: auto; border-radius: 10px; border: 1px solid #ddd; }
+
+/* About */
+#about p { max-width: 820px; margin: 0 auto 15px; text-align: left; text-indent: 40px; line-height: 1.8; }
+.about-photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 30px 0; }
+.about-photos img { width: min(250px, 100%); height: 300px; object-fit: cover; border-radius: 18px; box-shadow: var(--shadow); }
+.skills-title { text-align: center; color: var(--maroon); font-size: 1.5rem; margin: 30px 0 20px; }
+.skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.skill-card { width: 280px; padding: 22px; text-align: center; background: #fff; border-radius: 18px; border-bottom: 4px solid var(--gold); box-shadow: var(--shadow); transition: transform 0.25s; }
+.skill-card:hover { transform: translateY(-6px); }
+.skill-card h4 { color: var(--maroon); font-size: 1.1rem; margin-bottom: 8px; }
+.skill-card p { font-size: 0.92rem; color: #555; }
+#about .skill-card p { text-indent: 0; text-align: center; font-size: 0.92rem; margin: 0; }
+
+footer { line-height: 2; border-top: 3px solid var(--gold); overflow-wrap: anywhere; }
+
+/* Back to top + lightbox */
+.to-top { position: fixed; right: 16px; bottom: 16px; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--gold); background: var(--maroon); color: #fff; font-size: 20px; cursor: pointer; opacity: 0; visibility: hidden; transition: 0.25s; z-index: 900; }
+.to-top.show { opacity: 1; visibility: visible; }
+.lightbox { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; background: rgba(15,5,5,0.94); }
+.lightbox.open { display: flex; animation: fadeIn 0.25s; }
+.lightbox img { max-width: 94vw; max-height: 86vh; border-radius: 8px; }
+.lightbox button { position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.9); color: var(--maroon); font-size: 22px; font-weight: bold; cursor: pointer; }
+.lightbox .lb-close { top: 14px; right: 14px; }
+.lightbox .lb-prev { left: 10px; bottom: 14px; }
+.lightbox .lb-next { right: 10px; bottom: 14px; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Professional finish */
+:root { --maroon: #6e1423; --maroon-dark: #3f0a14; --gold: #c8a45c; --ink: #222831; --shadow: 0 2px 14px rgba(20,20,30,0.07); }
+body { background: #f6f6f4; }
+.navbar { background: var(--maroon); backdrop-filter: none; border-bottom: 2px solid var(--gold); box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+.navbar ul li a { border-radius: 6px; font-weight: 400; }
+.navbar ul li a.active-link { background: transparent; color: #fff; box-shadow: inset 0 -2px 0 var(--gold); border-radius: 0; font-weight: 600; }
+section > h1, #about h2 { font-weight: 600; color: var(--ink); }
+section > h1::after, #about h2::after { width: 56px; height: 3px; background: var(--gold); }
+.card { border-radius: 10px; border-top: 3px solid var(--maroon); border-left: 1px solid #e8e6e3; border-right: 1px solid #e8e6e3; border-bottom: 1px solid #e8e6e3; }
+.card h3 { border-left-width: 3px; font-weight: 600; }
+.gallery figure { background: #fff; border: 1px solid #e8e6e3; border-radius: 8px; }
+.zoomable:hover, .zoomable:focus-visible { transform: none; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+.slideshow-container { border-radius: 8px; }
+#home img.bg-image { animation: none; }
+#home .overlay { background: linear-gradient(180deg, rgba(30,8,12,0.72), rgba(30,8,12,0.82)); }
+#home .home-content { gap: 22px; }
+.eyebrow { letter-spacing: 2px; font-weight: 500; }
+#home h1 { font-weight: 300; font-style: italic; text-shadow: none; }
+.clickable-photo img { border-radius: 8px; border: 1px solid rgba(255,255,255,0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+.clickable-photo img:hover { transform: none; }
+.cta a { border-radius: 6px; border-width: 1px; font-weight: 500; }
+.cta a:hover { transform: none; background: rgba(255,255,255,0.12); box-shadow: none; }
+.cta a.primary:hover { background: #dbbd7c; }
+.about-photos img { border-radius: 8px; }
+.skill-card { border-radius: 10px; border: 1px solid #e8e6e3; border-top: 3px solid var(--gold); }
+.skill-card:hover { transform: none; }
+.to-top { border-radius: 8px; }
+footer { background: var(--maroon-dark) !important; }
+
+/* Paragraph indent: long text only; justified on wider screens */
+#about p, .indented { text-indent: 3em; }
+@media (min-width: 700px) { #about p, .indented { text-align: justify; } }
+
+/* Highlights, practicum list, section width */
+.stats { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.25); padding-top: 18px; }
+.stats div { padding: 0 22px; min-width: 120px; }
+.stats div + div { border-left: 1px solid rgba(255,255,255,0.25); }
+.stats strong { display: block; font-size: 1.8rem; font-weight: 600; color: var(--gold); line-height: 1.2; }
+.stats span { font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; opacity: 0.9; }
+@media (max-width: 500px) { .stats div { padding: 0 10px; min-width: 0; flex: 1; } .stats span { font-size: 0.66rem; } }
+.duties { margin: 14px 0 0 20px; }
+.duties li { margin-bottom: 4px; }
+.date-tag { display: inline-block; margin-bottom: 10px; padding: 2px 12px; border-radius: 4px; background: #f3ecdd; color: var(--maroon); font-size: 0.82rem; font-weight: 600; }
+
+/* Home portrait: the formal photo, cropped from the resume page */
+.portrait { width: clamp(150px, 24vh, 220px); aspect-ratio: 1; flex: none; border-radius: 50%; border: 4px solid var(--gold); box-shadow: 0 12px 32px rgba(0,0,0,0.45); background: #fff url("resume-2027-page1.webp") 9.1% 1.9% / 396% auto no-repeat; }
+
+/* 2027 refresh: light, editorial layout */
+body { background: #faf8f6; }
+.navbar { background: rgba(255,255,255,0.86); backdrop-filter: blur(14px); color: var(--maroon); border-bottom: 1px solid #ece7e3; box-shadow: none; }
+.navbar .brand { letter-spacing: -0.3px; }
+.navbar ul li a { color: #4a4548; border-radius: 40px; }
+.navbar ul li a:hover { background: #f3ecea; }
+.navbar ul li a.active-link { background: var(--maroon); color: #fff; box-shadow: none; border-radius: 40px; font-weight: 500; }
+.hamburger div { background: var(--maroon); }
+@media (max-width: 1150px) { .navbar ul { background: #fff; border-bottom: 1px solid #ece7e3; } }
+section > h1, #about h2 { letter-spacing: -0.5px; }
+.card { border: 1px solid #ece7e3; border-radius: 18px; box-shadow: 0 12px 40px rgba(60,20,30,0.05); }
+.gallery figure, .slideshow-container { border-radius: 14px; }
+
+#home { color: var(--ink); text-align: left; padding: 110px 24px 56px; background: radial-gradient(900px 520px at 85% 20%, #f3e3e2 0%, transparent 70%), radial-gradient(700px 420px at 0% 100%, #f4ecda 0%, transparent 70%), #faf8f6; }
+.hero { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: clamp(28px, 5vw, 72px); width: 100%; max-width: 1120px; animation: rise 0.8s ease both; }
+#home .eyebrow { color: var(--maroon); font-weight: 600; font-size: 0.76rem; letter-spacing: 3px; margin-bottom: 14px; }
+#home h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); font-style: normal; font-weight: 600; line-height: 1.05; letter-spacing: -2px; color: var(--ink); margin-bottom: 18px; }
+#home h1 span { display: block; color: var(--maroon); }
+.role { color: #5c575a; font-size: 1rem; margin-bottom: 20px; }
+blockquote { border-left: 3px solid var(--gold); padding-left: 14px; margin-bottom: 26px; font-style: italic; color: #6b6568; }
+#home .cta { justify-content: flex-start; }
+#home .cta a { border-radius: 40px; color: var(--maroon); border: 1px solid var(--maroon); }
+#home .cta a:hover { background: #f3ecea; }
+#home .cta a.primary { background: var(--maroon); color: #fff; }
+#home .cta a.primary:hover { background: var(--maroon-dark); }
+#home .stats { justify-content: flex-start; margin-top: 34px; padding-top: 22px; border-top: 1px solid #e4ddd8; }
+#home .stats div { padding: 0 26px 0 0; }
+#home .stats div + div { border-left: 1px solid #e4ddd8; padding-left: 26px; }
+#home .stats strong { color: var(--maroon); font-size: 2rem; }
+#home .stats span { color: #6b6568; opacity: 1; }
+#home .portrait { justify-self: center; width: min(100%, 420px); border: 10px solid #fff; border-radius: 999px 999px 28px 28px; box-shadow: 0 30px 70px rgba(80,20,35,0.18); }
+
+@media (max-width: 860px) {
+    #home { text-align: center; }
+    .hero { grid-template-columns: 1fr; }
+    #home .portrait { order: -1; width: min(72vw, 300px); border-width: 7px; }
+    #home h1 { letter-spacing: -1px; }
+    blockquote { border-left: 0; padding-left: 0; }
+    #home .cta, #home .stats { justify-content: center; }
+}
+@media (max-width: 500px) {
+    #home .stats div, #home .stats div + div { padding: 0 8px; min-width: 0; flex: 1; }
 }
 
-.next { right: 0; border-radius: 3px 0 0 3px; }
-.prev:hover, .next:hover { background-color: rgba(0,0,0,0.8); }
+/* Justified, indented body text on every screen */
+#about p, .indented { text-indent: 2.5em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 
-/* Dots */
-.dot {
-    cursor: pointer;
-    height: 12px;
-    width: 12px;
-    margin: 0 3px;
-    background-color: #bbb;
-    border-radius: 50%;
-    display: inline-block;
-    transition: background-color 0.3s;
-}
-.active-dot, .dot:hover { background-color: #800000; }
-
-
-.card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-
-footer { text-align: center; padding: 20px; background-color: #800000; color: white; }
-
-/* Home Section */
-#home {
-    text-align: center;
-    color: white;
-    overflow: hidden;
-    position: relative;
-    height: 100vh; /* ✅ fills the viewport */
-}
-
-#home img.bg-image { position: absolute; top:0; left:0; width:100%; height:100%; object-fit: cover; z-index: -2; }
-#home .overlay { position: absolute; top:0; left:0; width:100%; height:100%; background-color: rgba(0,0,0,0.5); z-index: -1; }
-#home .home-content {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 20px;
-    position: relative;
-    z-index: 1;
-
-    /* ✅ Centering fix */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-    text-align: center; /* instead of justify */
-}
-#home h1 {
-    font-size: 1.8rem;
-    line-height: 1.4;
-    font-weight: 600;
-}
-
-#home h1 { font-size: 1.8rem; line-height: 1.3; font-weight: 600; }
-
-/* Resume Images */
-.resume-images {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-    margin-top: 20px;
-}
-
-.resume-images img {
-    width: 100%;
-    max-width: 300px;
-    border-radius: 10px;
-}
-#about {
-    padding: 60px 20px;
-    background: #f9f9f9;
-    text-align: center;
-}
-
-#about h2 {
-    font-size: 2rem;
-    margin-bottom: 20px;
-    color: #800000;
-}
-
-#about p {
-    max-width: 900px;
-    margin: 0 auto 15px auto;
-    line-height: 1.7;
-    font-size: 1rem;
-    color: #333;
-    text-align: justify;
-    text-indent: 40px;
-}
-
-/* Photos layout */
-.about-photos {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin: 30px 0;
-    flex-wrap: wrap;
-}
-.about-photos img {
-    width: 250px;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 15px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    transition: transform 0.3s ease;
-}
-.about-photos img:hover {
-    transform: scale(1.05);
-}
-
-/* Skills and Highlights */
-.skills-title {
-    font-size: 1.5rem;
-    margin: 30px 0 20px;
-    color: #800000;
-}
-
-.skills {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.skill-card {
-    background: white;
-    padding: 20px;
-    border-radius: 15px;
-    width: 280px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
-}
-.skill-card:hover {
-    transform: translateY(-5px);
-}
-.skill-card h4 {
-    margin-bottom: 10px;
-    font-size: 1.2rem;
-    color: #800000;
-}
-.skill-card p {
-    font-size: 0.95rem;
-    color: #555;
-}
-.indented {
-    text-indent: 40px;  /* indent sa simula ng paragraph */
-    line-height: 1.6;
-    margin-bottom: 10px;
-    text-align: justify;
-}
-
-.no-indent {
-    text-indent: 0;     /* walang indent */
-    margin-top: 20px;   /* space sa taas para hindi dikit sa itaas na paragraph */
-    line-height: 1.6;
-}
-
-
-
-
+/* Quality pass: footer, school details, slideshow frame, phone text */
+.site-footer { padding: 44px 20px 30px; text-align: center; color: #fff; }
+.foot-name { font-size: 1.35rem; font-weight: 600; }
+.foot-role { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0; }
+.foot-links a { color: #fff; text-decoration: none; font-size: 0.85rem; padding: 7px 18px; border: 1px solid rgba(255,255,255,0.25); border-radius: 40px; transition: 0.2s; }
+.foot-links a:hover { background: rgba(255,255,255,0.12); border-color: var(--gold); }
+.foot-copy { font-size: 0.75rem; opacity: 0.65; }
+.slideshow-container { background: #f1ecea; }
+.card em { display: block; font-style: normal; color: #6b6568; font-size: 0.92rem; }
+#education .card p strong { display: block; margin-top: 12px; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: #8a8286; font-weight: 600; }
+#education .card h2[style] { font-size: 1.15rem; font-weight: 400; font-style: italic; }
+@media (max-width: 599px) { #about p, .indented { text-align: left; hyphens: manual; -webkit-hyphens: manual; } }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -317,50 +287,50 @@ footer { text-align: center; padding: 20px; background-color: #800000; color: wh
 </nav>
 
 <section id="home" class="active">
-    <img src="myBackground.jpg" class="bg-image" alt="Background Image">
-    <div class="overlay"></div>
-    <div class="home-content">
-        <h1>"The journey of a thousand miles begins with one step"</h1>
-        <!-- Clickable Image with Hover Effect -->
-<a href="https://andongyersst-spec.github.io/eportfolio/" target="_blank" class="clickable-photo">
-    <img src="thumbnail.jpg" alt="My Website">
-</a>
-
-<style>
-.clickable-photo img {
-    width: 250px;               /* size of the image */
-    border-radius: 10px;        /* rounded corners */
-    cursor: pointer;            /* cursor shows hand */
-    transition: transform 0.3s, box-shadow 0.3s; /* smooth hover animation */
-}
-
-.clickable-photo img:hover {
-    transform: scale(1.05);     /* slightly enlarge */
-    box-shadow: 0 10px 20px rgba(0,0,0,0.3); /* shadow effect */
-}
-</style>
-
+    <div class="hero">
+        <div class="hero-text">
+            <p class="eyebrow">Professional Portfolio &middot; 2027</p>
+            <h1>Ryza Mae D. <span>Martinez</span></h1>
+            <p class="role">BS International Tourism Management, Major in Travel and Tour Operations<br>Our Lady of Fatima University, Antipolo Campus</p>
+            <blockquote>"The journey of a thousand miles begins with one step"</blockquote>
+            <div class="cta">
+                <a href="#resume" class="primary" data-section="resume">View Resume</a>
+                <a href="#about" data-section="about">About Me</a>
+            </div>
+            <div class="stats">
+                <div><strong>3</strong><span>National Certificates</span></div>
+                <div><strong>5</strong><span>International Courses</span></div>
+                <div><strong>2</strong><span>Practicums</span></div>
+            </div>
+        </div>
+        <div class="portrait" role="img" aria-label="Portrait of Ryza Mae D. Martinez"></div>
     </div>
 </section>
 <section id="education">
     <h1>Educational Attainment</h1>
     <div class="card">
         <h2>Student Life</h2>
-        <p><strong>School:</strong> Our Lady Of Fatima University - Antipolo Campus</p>
+        <p><strong>School:</strong> Our Lady of Fatima University - Antipolo Campus</p>
         <p><strong>Address:</strong> Blk 63, Lot 24, Phase 2A, Mabuhay Homes, Binangonan, Rizal</p>
         <p><strong>Course:</strong> Bachelor of Science in International Tourism Management Major in Travel and Tour Operations</p>
         <p><strong>Academic Year:</strong> August 2023 - Present</p>
     </div>
 
     <div class="card">
-        <h2>TOURS</h2>
+        <h2>Tours</h2>
         <h3>Seda Manila Bay</h3>
-        <img src="mae.jpg" alt="Seda Manila Bay" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
+        <img loading="lazy" src="mae.jpg" alt="Seda Manila Bay" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
 
         <h3>Puerto Princesa, Palawan</h3>
         <div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center;">
-            <img src="mae1.jpg" alt="Puerto Princesa Photo 1" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
-            <img src="mae2.jpg" alt="Puerto Princesa Photo 2" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px">
+            <img loading="lazy" src="mae1.jpg" alt="Puerto Princesa Photo 1" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
+            <img loading="lazy" src="mae2.jpg" alt="Puerto Princesa Photo 2" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px">
+        </div>
+
+        <h3>Shanghai, China</h3>
+        <div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center;">
+            <img loading="lazy" src="shanghai-tour1.webp" alt="Shanghai Disneyland" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
+            <img loading="lazy" src="shanghai-tour2.webp" alt="Shanghai skyline at night" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
         </div>
     </div>
 
@@ -373,17 +343,20 @@ footer { text-align: center; padding: 20px; background-color: #800000; color: wh
         <div class="slideshow-container">
 
             <!-- 13 slides -->
-            <div class="mySlides2"><img src="mae3.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides2"><img src="mae4.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides2"><img src="mae5.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides2"><img src="mae6.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides2"><img src="mae7.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides2"><img src="mae9.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides2"><img src="mae10.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides2"><img src="mae11.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides2"><img src="mae12.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides2"><img src="mae13.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides2"><img src="mae14.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="mae3.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="mae4.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="mae5.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="mae6.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="mae7.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="mae9.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="mae10.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="mae11.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="mae12.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="mae13.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="mae14.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="shanghai1.webp" alt="Shanghai tour photo 1" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="shanghai2.webp" alt="Shanghai tour photo 2" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides2"><img loading="lazy" src="shanghai3.webp" alt="Shanghai Disneyland" style="width:100%; border-radius:10px;"></div>
             
 
             <!-- Next and previous buttons -->
@@ -400,10 +373,13 @@ footer { text-align: center; padding: 20px; background-color: #800000; color: wh
             <span class="dot2" onclick="currentSlide2(5)"></span>
             <span class="dot2" onclick="currentSlide2(6)"></span>
             <span class="dot2" onclick="currentSlide2(7)"></span>
+            <span class="dot2" onclick="currentSlide2(8)"></span>
             <span class="dot2" onclick="currentSlide2(9)"></span>
             <span class="dot2" onclick="currentSlide2(10)"></span>
             <span class="dot2" onclick="currentSlide2(11)"></span>
             <span class="dot2" onclick="currentSlide2(12)"></span>
+            <span class="dot2" onclick="currentSlide2(13)"></span>
+            <span class="dot2" onclick="currentSlide2(14)"></span>
             
         </div>
     </div>
@@ -411,22 +387,29 @@ footer { text-align: center; padding: 20px; background-color: #800000; color: wh
 
 
 <section id="practicum">
-    <h1>Practicum 1</h1>
+    <h1>Practicum</h1>
     <div class="card">
-        <h2>CARGO AGENT</h2>
+        <span class="date-tag">June - July 2026</span>
+        <h2>Provincial Tourism Services Office</h2>
+        <p><strong>Company:</strong> Provincial Government of Apayao</p>
+        <p><strong>Address:</strong> San Isidro, Luna, Apayao</p>
+        <ul class="duties">
+            <li>Made a brochure</li>
+            <li>Had documents signed and received</li>
+            <li>Received the returned materials</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h2>Cargo Agent</h2>
         <p><strong>Address:</strong> PAIR-PAGSS Center, Ninoy Aquino International Airport, Pasay City, Metro Manila, NCR, 1300</p>
         <p><strong>Company:</strong> PAIR-PAGSS Center</p>
         <p><strong>Date:</strong> July 17 - August 16, 2025</p>
         <p class="indented">
-    During my intern at PAGSS/SALCI, at cargo department, I was deployed at Eva Air.  
-    I was assigned to help in the cargo acceptance.  
-    I helped in weighing the cargo and I was able to compute the length × width × height to get the actual volume.  
-    They also ordered me to give papers to the x-ray area and recycle papers.
+    During my internship at PAGSS/SALCI, I was assigned to the Cargo Department and deployed at EVA Air. I assisted in cargo acceptance, weighed shipments, and computed their dimensions (length &times; width &times; height) to determine the volume. I also delivered documents to the X-ray area and recycled used papers.
 </p>
 
 <p class="no-indent"><b>Cargo Department</b></p>
 
-</p>
 
 
         <!-- Slideshow container -->
@@ -434,22 +417,22 @@ footer { text-align: center; padding: 20px; background-color: #800000; color: wh
 
             <!-- Slides -->
             <div class="mySlides fade">
-                <img src="practicum1.jpg" style="width:100%; border-radius:10px;">
+                <img loading="lazy" src="practicum1.jpg" style="width:100%; border-radius:10px;">
             </div>
             <div class="mySlides fade">
-                <img src="practicum2.jpg" style="width:100%; border-radius:10px;">
+                <img loading="lazy" src="practicum2.jpg" style="width:100%; border-radius:10px;">
             </div>
             <div class="mySlides fade">
-                <img src="practicum3.jpg" style="width:100%; border-radius:10px;">
+                <img loading="lazy" src="practicum3.jpg" style="width:100%; border-radius:10px;">
             </div>
             <div class="mySlides fade">
-                <img src="practicum4.jpg" style="width:100%; border-radius:10px;">
+                <img loading="lazy" src="practicum4.jpg" style="width:100%; border-radius:10px;">
             </div>
             <div class="mySlides fade">
-                <img src="practicum5.jpg" style="width:100%; border-radius:10px;">
+                <img loading="lazy" src="practicum5.jpg" style="width:100%; border-radius:10px;">
             </div>
             <div class="mySlides fade">
-                <img src="practicum.jpg" style="width:100%; border-radius:10px;">
+                <img loading="lazy" src="practicum.jpg" style="width:100%; border-radius:10px;">
             </div>
 
             <!-- Next and previous buttons -->
@@ -471,22 +454,32 @@ footer { text-align: center; padding: 20px; background-color: #800000; color: wh
 
 
 <section id="certification">
-    <h1>Certification & International Courses</h1>
+    <h1>National Certification & International Courses</h1>
+    <h2 style="text-align:center; color:#800000;">National Certificate</h2>
+    <div class="card">
+        <p>National Certificate II in Tourism Promotion Services</p>
+        <img loading="lazy" src="nc2-tourism-promotion.jpg" alt="NC II Tourism Promotion Services" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
+        <p>National Certificate II in Front Office Services</p>
+        <img loading="lazy" src="nc2-front-office.jpg" alt="NC II Front Office Services" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
+        <p>National Certificate II in Travel Services</p>
+        <img loading="lazy" src="nc2-travel-services.jpg" alt="NC II Travel Services" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
+    </div>
+    <h2 style="text-align:center; color:#800000; margin-top:40px;">International Courses</h2>
     <div class="card">
         <h2>Eversity Online Campus</h2>
         <p>Australian Work Health and Safety Procedures</p>
-        <img src="pic.jpg" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
+        <img loading="lazy" src="pic.jpg" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
         <p>Manage Australian Finances Within a Budget</p>
-        <img src="pic1.jpg" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
+        <img loading="lazy" src="pic1.jpg" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
     </div>
     <div class="card">
         <h2>American Hospitality Academy</h2>
         <p>Introduction to Hospitality and Tourism</p>
-        <img src="pic2.jpg" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
+        <img loading="lazy" src="pic2.jpg" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
         <p>Business Communication in the Hospitality and Tourism Industry</p>
-        <img src="pic3.jpg" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
+        <img loading="lazy" src="pic3.jpg" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
         <p>Hospitality Professional Certificate</p>
-        <img src="pic4.jpg" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
+        <img loading="lazy" src="pic4.jpg" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
     </div>
 </section>
 <section id="training">
@@ -500,12 +493,12 @@ footer { text-align: center; padding: 20px; background-color: #800000; color: wh
         <!-- Slideshow container for Trainings -->
         <div class="slideshow-container">
 
-            <div class="mySlides3"><img src="p1.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides3"><img src="p2.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides3"><img src="p3.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides3"><img src="p4.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides3"><img src="p5.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides3"><img src="p6.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides3"><img loading="lazy" src="p1.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides3"><img loading="lazy" src="p2.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides3"><img loading="lazy" src="p3.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides3"><img loading="lazy" src="p4.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides3"><img loading="lazy" src="p5.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides3"><img loading="lazy" src="p6.jpg" style="width:100%; border-radius:10px;"></div>
             
 
             <!-- Buttons -->
@@ -533,11 +526,12 @@ footer { text-align: center; padding: 20px; background-color: #800000; color: wh
         <!-- Slideshow container for Seminars -->
         <div class="slideshow-container">
 
-            <div class="mySlides4"><img src="image4.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides4"><img src="image5.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides4"><img src="image6.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides4"><img src="image7.jpg" style="width:100%; border-radius:10px;"></div>
-            <div class="mySlides4"><img src="image8.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides4"><img loading="lazy" src="image4.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides4"><img loading="lazy" src="image5.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides4"><img loading="lazy" src="image6.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides4"><img loading="lazy" src="image7.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides4"><img loading="lazy" src="image8.jpg" style="width:100%; border-radius:10px;"></div>
+            <div class="mySlides4"><img loading="lazy" src="seminar-shanghai-tour.webp" alt="OLFU IRESCON Shanghai Tour Certificate of Participation" style="width:100%; border-radius:10px;"></div>
 
             <!-- Buttons -->
             <a class="prev" onclick="plusSlides4(-1)">&#10094;</a>
@@ -551,6 +545,7 @@ footer { text-align: center; padding: 20px; background-color: #800000; color: wh
             <span class="dot4" onclick="currentSlide4(3)"></span>
             <span class="dot4" onclick="currentSlide4(4)"></span>
             <span class="dot4" onclick="currentSlide4(5)"></span>
+            <span class="dot4" onclick="currentSlide4(6)"></span>
         </div>
     </div>
 </section>
@@ -559,10 +554,9 @@ footer { text-align: center; padding: 20px; background-color: #800000; color: wh
 <section id="resume">
     <h1>Resume</h1>
     <div class="card">
-        <p>View my resume here.</p>
         <div class="resume-images">
-            <img src="resume.jpg" alt="Resume ">
-            <img src="resume1.jpg" alt="Resume 1">
+            <img loading="lazy" src="resume-2027-page1.webp" alt="Resume page 1">
+            <img loading="lazy" src="resume-2027-page2.png" alt="Resume page 2">
         </div>
     </div>
 </section>
@@ -572,182 +566,218 @@ footer { text-align: center; padding: 20px; background-color: #800000; color: wh
     <div class="container">
         <h2>About Me</h2>
         <p>
-            Hi! I’m <strong>Ryza Mae D. Martinez</strong>, a 20 year old student taking a 
-            Bachelor of Science in International Tourism Management Major in Travel and Tour Operations 
-            at Our Lady Of Fatima University – Antipolo Campus.
+            Hi! I am <strong>Ryza Mae D. Martinez</strong>, a 20-year-old student taking Bachelor of Science in International Tourism Management, Major in Travel and Tour Operations, at Our Lady of Fatima University &ndash; Antipolo Campus.
         </p>
         <p>
-            If I would describe my personality, I am a shy person, but if I get comfortable with you, 
-            I would show my true personality; being friendly, jolly, soft hearted, and loving. 
-            And if you ask me to describe my life, I would say I’m beyond grateful for my life, 
-            especially for my family. I am the eldest daughter in my family. 
-            My parents support me in every decision I made in life, that’s why I got to choose my dream course in college. 
-            So if I get to finish college and get my dream job, I would repay them as much as I can. 
-            For my hobbies, I like watching, reading romance books, and listening to music while doing something.
+            I am shy at first, but once I am comfortable with someone, my true personality shows: friendly, jolly, soft-hearted, and loving. I am deeply grateful for my life, especially for my family. As the eldest daughter, I am blessed to have parents who support every decision I make, which is why I was able to choose my dream course in college. Once I finish my studies and land my dream job, I hope to give back to them as much as I can. In my free time, I enjoy watching, reading romance books, and listening to music while working.
         </p>
         <p>
-            I’m a student who loves exploring new places and learning about different cultures. 
-            I enjoy meeting new people, sharing experiences, and discovering what makes each destination unique. 
-            I’m friendly, adaptable, and love working with others, which makes me excited to be part of the 
-            tourism and hospitality industry. My goal is to gain more experiences that will help me grow 
-            and prepare for a successful career in tourism.
+            I love exploring new places and learning about different cultures. I enjoy meeting new people, sharing experiences, and discovering what makes each destination unique. Being friendly, adaptable, and a team player, I am excited to be part of the tourism and hospitality industry. My goal is to gain more experience that will help me grow and prepare for a successful career in tourism.
         </p>
-
         <!-- 3 Photos -->
         <div class="about-photos">
-            <img src="image1.jpg" alt="Ryza Photo 1">
-            <img src="image2.jpg" alt="Ryza Photo 2">
-            <img src="image3.jpg" alt="Ryza Photo 3">
+            <img loading="lazy" src="image1.jpg" alt="Ryza Photo 1">
+            <img loading="lazy" src="image2.jpg" alt="Ryza Photo 2">
+            <img loading="lazy" src="image3.jpg" alt="Ryza Photo 3">
         </div>
 
         <!-- Skills and Highlights -->
         <h3 class="skills-title">Skills and Highlights</h3>
         <div class="skills">
             <div class="skill-card">
-                <h4>⏱️ Time Management</h4>
+                <h4>Time Management</h4>
                 <p>Ability to manage time efficiently and balance multiple responsibilities effectively.</p>
             </div>
             <div class="skill-card">
-                <h4>😊 Positive Attitude</h4>
+                <h4>Positive Attitude</h4>
                 <p>Brings optimism and enthusiasm in every task, motivating others and creating a welcoming atmosphere.</p>
             </div>
             <div class="skill-card">
-                <h4>🧘 Calm Under Pressure</h4>
+                <h4>Calm Under Pressure</h4>
                 <p>Maintains composure and makes sound decisions during challenging or emergency situations.</p>
             </div>
         </div>
     </div>
 </section>
-<footer style="background-color: #800000; color: white; padding: 10px 20px; text-align: center; font-size: 0.85rem;">
-    <strong>Social Media Accounts</strong><br>
-    📧 Email: <a href="mailto:martinezryzamae13@gmail.com" style="color: white; text-decoration: none;">martinezryzamae13@gmail.com</a> | 
-    📸 Instagram: <a href="https://www.instagram.com/itszmae" target="_blank" style="color: white; text-decoration: none;">@itszmae</a> | 
-    📘 Facebook: <a href="https://www.facebook.com/RyzaMaeMartinez" target="_blank" style="color: white; text-decoration: none;">Ryza Mae Martinez</a>
-    <br>&copy; 2025 Ryza Mae D. Martinez
+<footer class="site-footer">
+    <p class="foot-name">Ryza Mae D. Martinez</p>
+    <p class="foot-role">International Tourism Management</p>
+    <nav class="foot-links" aria-label="Contact">
+        <a href="mailto:martinezryzamae13@gmail.com">martinezryzamae13@gmail.com</a>
+        <a href="https://www.instagram.com/itszmae" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/RyzaMaeMartinez" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+    <p class="foot-copy">&copy; 2027 Ryza Mae D. Martinez. All rights reserved.</p>
 </footer>
 
 
 
 
 <script>
-  // Slideshow
-let slideIndex = 1;
-showSlides(slideIndex);
+(function () {
+    const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    const sections = $$('section');
 
-function plusSlides(n) { showSlides(slideIndex += n); }
-function currentSlide(n) { showSlides(slideIndex = n); }
+    const el = (tag, cls, text) => {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text) node.textContent = text;
+        return node;
+    };
 
-function showSlides(n) {
-    let i;
-    let slides = document.getElementsByClassName("mySlides");
-    let dots = document.getElementsByClassName("dot");
-    if (n > slides.length) { slideIndex = 1 }
-    if (n < 1) { slideIndex = slides.length }
-    for (i = 0; i < slides.length; i++) {
-        slides[i].style.display = "none";  
+    // ---------- Navigation ----------
+    function setMenu(open) {
+        navLinks.classList.toggle('active', open);
+        hamburger.classList.toggle('open', open);
+        hamburger.setAttribute('aria-expanded', open);
     }
-    for (i = 0; i < dots.length; i++) {
-        dots[i].className = dots[i].className.replace(" active-dot", "");
+    function show(id) {
+        const target = document.getElementById(id);
+        if (!target || target.tagName !== 'SECTION') return;
+        sections.forEach(s => s.classList.toggle('active', s === target));
+        $$('#nav-links a').forEach(a => a.classList.toggle('active-link', a.dataset.section === id));
+        setMenu(false);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        try { history.replaceState(null, '', '#' + id); } catch (e) {}
     }
-    slides[slideIndex-1].style.display = "block";  
-    dots[slideIndex-1].className += " active-dot";
-}
-// Slideshow 2 (Educational Attainment memories)
-let slideIndex2 = 1;
-showSlides2(slideIndex2);
+    $$('[data-section]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(a.dataset.section); }));
+    document.querySelector('.brand').addEventListener('click', () => show('home'));
+    hamburger.setAttribute('role', 'button');
+    hamburger.setAttribute('aria-label', 'Menu');
+    hamburger.tabIndex = 0;
+    hamburger.addEventListener('click', () => setMenu(!navLinks.classList.contains('active')));
+    hamburger.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hamburger.click(); } });
+    if (location.hash) show(location.hash.slice(1));
 
-function plusSlides2(n) { showSlides2(slideIndex2 += n); }
-function currentSlide2(n) { showSlides2(slideIndex2 = n); }
-
-function showSlides2(n) {
-    let i;
-    let slides = document.getElementsByClassName("mySlides2");
-    let dots = document.getElementsByClassName("dot2");
-    if (n > slides.length) { slideIndex2 = 1 }
-    if (n < 1) { slideIndex2 = slides.length }
-    for (i = 0; i < slides.length; i++) {
-        slides[i].style.display = "none";  
-    }
-    for (i = 0; i < dots.length; i++) {
-        dots[i].className = dots[i].className.replace(" active-dot", "");
-    }
-    slides[slideIndex2-1].style.display = "block";  
-    dots[slideIndex2-1].className += " active-dot";
-}
-// Slideshow 3 (Trainings - PTC Aviation)
-let slideIndex3 = 1;
-showSlides3(slideIndex3);
-
-function plusSlides3(n) { showSlides3(slideIndex3 += n); }
-function currentSlide3(n) { showSlides3(slideIndex3 = n); }
-
-function showSlides3(n) {
-    let i;
-    let slides = document.getElementsByClassName("mySlides3");
-    let dots = document.getElementsByClassName("dot3");
-    if (n > slides.length) { slideIndex3 = 1 }
-    if (n < 1) { slideIndex3 = slides.length }
-    for (i = 0; i < slides.length; i++) {
-        slides[i].style.display = "none";  
-    }
-    for (i = 0; i < dots.length; i++) {
-        dots[i].className = dots[i].className.replace(" active-dot", "");
-    }
-    slides[slideIndex3-1].style.display = "block";  
-    dots[slideIndex3-1].className += " active-dot";
-}
-
-// Slideshow 4 (Seminars)
-let slideIndex4 = 1;
-showSlides4(slideIndex4);
-
-function plusSlides4(n) { showSlides4(slideIndex4 += n); }
-function currentSlide4(n) { showSlides4(slideIndex4 = n); }
-
-function showSlides4(n) {
-    let i;
-    let slides = document.getElementsByClassName("mySlides4");
-    let dots = document.getElementsByClassName("dot4");
-    if (n > slides.length) { slideIndex4 = 1 }
-    if (n < 1) { slideIndex4 = slides.length }
-    for (i = 0; i < slides.length; i++) {
-        slides[i].style.display = "none";  
-    }
-    for (i = 0; i < dots.length; i++) {
-        dots[i].className = dots[i].className.replace(" active-dot", "");
-    }
-    slides[slideIndex4-1].style.display = "block";  
-    dots[slideIndex4-1].className += " active-dot";
-}
-
-
-
-const hamburger = document.getElementById('hamburger');
-const navLinks = document.getElementById('nav-links');
-hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
-
-const links = document.querySelectorAll('ul#nav-links li a');
-const sections = document.querySelectorAll('section');
-
-links.forEach(link => {
-    link.addEventListener('click', e => {
-        e.preventDefault();
-        const targetId = link.getAttribute('data-section');
-
-        sections.forEach(sec => sec.classList.remove('active'));
-        document.getElementById(targetId).classList.add('active');
-
-        links.forEach(l => l.classList.remove('active-link'));
-        link.classList.add('active-link');
-
-        navLinks.classList.remove('active');
+    // ---------- Slideshows (dots are made from the slides) ----------
+    $$('.slideshow-container').forEach(box => {
+        const slides = $$(':scope > div', box);
+        const dots = box.nextElementSibling;
+        const counter = el('span', 'counter');
+        let index = 0;
+        box.appendChild(counter);
+        dots.className = 'dots';
+        dots.textContent = '';
+        const go = n => {
+            index = (n + slides.length) % slides.length;
+            slides.forEach((s, i) => s.style.display = i === index ? 'block' : 'none');
+            $$('button', dots).forEach((d, i) => d.classList.toggle('on', i === index));
+            counter.textContent = (index + 1) + ' / ' + slides.length;
+        };
+        slides.forEach((s, i) => {
+            const dot = el('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', 'Photo ' + (i + 1));
+            dot.addEventListener('click', () => go(i));
+            dots.appendChild(dot);
+        });
+        [['.prev', -1, 'Previous photo'], ['.next', 1, 'Next photo']].forEach(([sel, step, label]) => {
+            const btn = box.querySelector(sel);
+            btn.removeAttribute('onclick');
+            btn.setAttribute('role', 'button');
+            btn.setAttribute('aria-label', label);
+            btn.tabIndex = 0;
+            btn.addEventListener('click', () => go(index + step));
+            btn.addEventListener('keydown', e => { if (e.key === 'Enter') go(index + step); });
+        });
+        let startX = null;
+        box.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+        box.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+        });
+        go(0);
     });
-});
 
-window.addEventListener('load', () => {
-    sections.forEach(sec => sec.classList.remove('active'));
-    document.getElementById('home').classList.add('active');
-});
+    // ---------- Photo grids ----------
+    function grid(images, extra) {
+        const wrap = el('div', 'gallery' + (extra ? ' ' + extra : ''));
+        images[0].before(wrap);
+        images.forEach(img => {
+            const figure = el('figure');
+            const caption = img.previousElementSibling;
+            if (caption && caption.tagName === 'P') figure.appendChild(el('figcaption', '', caption.textContent)), caption.remove();
+            img.removeAttribute('style');
+            figure.appendChild(img);
+            wrap.appendChild(figure);
+        });
+    }
+    // Certificates: each <p> becomes the caption of the picture after it
+    $$('#certification .card').forEach(card => {
+        const images = $$(':scope > img', card);
+        if (!images.length) return;
+        const pairs = images.map(img => [img.previousElementSibling, img]);
+        const wrap = el('div', 'gallery');
+        card.appendChild(wrap);
+        pairs.forEach(([p, img]) => {
+            const figure = el('figure');
+            if (p && p.tagName === 'P') { figure.appendChild(el('figcaption', '', p.textContent)); p.remove(); }
+            img.removeAttribute('style');
+            figure.appendChild(img);
+            wrap.appendChild(figure);
+        });
+    });
+    // Tours: one grid under each place name
+    $$('#education .card h3').forEach(h3 => {
+        const next = h3.nextElementSibling;
+        if (!next) return;
+        const images = next.tagName === 'IMG' ? [next] : $$('img', next);
+        if (!images.length) return;
+        grid(images, 'photos');
+    });
+
+    // ---------- Tap a picture to enlarge ----------
+    const box = el('div', 'lightbox');
+    const big = el('img');
+    const close = el('button', 'lb-close', '\u2715');
+    const prev = el('button', 'lb-prev', '\u276E');
+    const next = el('button', 'lb-next', '\u276F');
+    close.setAttribute('aria-label', 'Close');
+    prev.setAttribute('aria-label', 'Previous');
+    next.setAttribute('aria-label', 'Next');
+    box.append(big, close, prev, next);
+    document.body.appendChild(box);
+
+    let set = [], at = 0;
+    const view = n => {
+        at = (n + set.length) % set.length;
+        big.src = set[at].src;
+        big.alt = set[at].alt;
+    };
+    const open = img => {
+        set = $$('img.zoomable', img.closest('.slideshow-container, .card, section'));
+        view(set.indexOf(img));
+        box.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    };
+    const shut = () => { box.classList.remove('open'); document.body.style.overflow = ''; };
+    $$('section:not(#home) img').forEach(img => {
+        img.classList.add('zoomable');
+        img.tabIndex = 0;
+        img.decoding = 'async';
+        img.addEventListener('click', () => open(img));
+        img.addEventListener('keydown', e => { if (e.key === 'Enter') open(img); });
+    });
+    close.addEventListener('click', shut);
+    prev.addEventListener('click', () => view(at - 1));
+    next.addEventListener('click', () => view(at + 1));
+    box.addEventListener('click', e => { if (e.target === box) shut(); });
+    document.addEventListener('keydown', e => {
+        if (!box.classList.contains('open')) return;
+        if (e.key === 'Escape') shut();
+        if (e.key === 'ArrowLeft') view(at - 1);
+        if (e.key === 'ArrowRight') view(at + 1);
+    });
+
+    // ---------- Back to top ----------
+    const top = el('button', 'to-top', '\u2191');
+    top.setAttribute('aria-label', 'Back to top');
+    top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.body.appendChild(top);
+    window.addEventListener('scroll', () => top.classList.toggle('show', window.scrollY > 500), { passive: true });
+})();
 </script>
 </body>
 </html>
