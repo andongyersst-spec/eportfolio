@@ -291,6 +291,16 @@ blockquote { border-left: 3px solid var(--gold); padding-left: 14px; margin-bott
 .timeline p { font-size: 0.9rem; color: #6b6568; }
 .reveal { opacity: 0; transform: translateY(24px); }
 .reveal.in { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.7s ease; }
+
+/* Easier browsing: progress bar, next-page button, clickable numbers */
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 1500; background: linear-gradient(90deg, var(--maroon), var(--gold)); pointer-events: none; }
+.next-page { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 920px; margin: 36px auto 0; padding: 20px 26px; cursor: pointer; text-align: left; font: inherit; color: #fff; border: 0; border-radius: 18px; background: linear-gradient(120deg, var(--maroon), var(--maroon-dark)); box-shadow: 0 14px 32px rgba(80,20,35,0.2); transition: transform 0.25s, box-shadow 0.25s; }
+.next-page:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(80,20,35,0.28); }
+.next-page small { display: block; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.next-page strong { font-size: 1.1rem; font-weight: 600; }
+.next-page span:last-child { font-size: 1.6rem; color: var(--gold); }
+#home .stats div[role="button"] { cursor: pointer; transition: transform 0.2s; }
+#home .stats div[role="button"]:hover { transform: translateY(-4px); }
 </style>
 </head>
 <body>
@@ -676,7 +686,7 @@ blockquote { border-left: 3px solid var(--gold); padding-left: 14px; margin-bott
         $$('#nav-links a').forEach(a => a.classList.toggle('active-link', a.dataset.section === id));
         setMenu(false);
         window.scrollTo({ top: 0, behavior: 'instant' });
-        try { history.replaceState(null, '', '#' + id); } catch (e) {}
+        
     }
     $$('[data-section]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(a.dataset.section); }));
     document.querySelector('.brand').addEventListener('click', () => show('home'));
@@ -841,6 +851,62 @@ blockquote { border-left: 3px solid var(--gold); padding-left: 14px; margin-bott
         });
         setTimeout(() => el.textContent = end, 1500);
     });
+})();
+</script>
+<script>
+(function () {
+    const links = [...document.querySelectorAll('#nav-links a')];
+    const go = id => links.find(a => a.dataset.section === id).click();
+
+    // a "next page" button at the end of every page
+    links.forEach((link, i) => {
+        const section = document.getElementById(link.dataset.section);
+        const next = links[(i + 1) % links.length];
+        if (section.id === 'home') return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'next-page';
+        btn.innerHTML = '<span><small></small><strong></strong></span><span aria-hidden="true">&rarr;</span>';
+        btn.querySelector('small').textContent = next.dataset.section === 'home' ? 'Back to start' : 'Next';
+        btn.querySelector('strong').textContent = next.textContent;
+        btn.addEventListener('click', () => go(next.dataset.section));
+        section.appendChild(btn);
+    });
+
+    // the numbers on the home page open their page
+    ['certification', 'certification', 'practicum'].forEach((id, i) => {
+        const box = document.querySelectorAll('#home .stats div')[i];
+        box.setAttribute('role', 'button');
+        box.tabIndex = 0;
+        box.addEventListener('click', () => go(id));
+        box.addEventListener('keydown', e => { if (e.key === 'Enter') go(id); });
+    });
+
+    // phone Back button returns to the previous page instead of leaving the site
+    let current = location.hash.slice(1) || 'home';
+    let restoring = false;
+    new MutationObserver(() => {
+        const id = document.querySelector('section.active')?.id;
+        if (!id || id === current) return;
+        current = id;
+        if (!restoring) try { history.pushState(null, '', '#' + id); } catch (e) {}
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('popstate', () => {
+        restoring = true;
+        go(location.hash.slice(1) || 'home');
+        setTimeout(() => restoring = false, 50);
+    });
+
+    // thin bar showing how far down the page you are
+    const bar = document.createElement('div');
+    bar.className = 'progress';
+    document.body.appendChild(bar);
+    const update = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('click', () => setTimeout(update, 50));
 })();
 </script>
 </body>
