@@ -268,6 +268,13 @@ blockquote { border-left: 3px solid var(--gold); padding-left: 14px; margin-bott
 #education .card h2[style] { font-size: 1.15rem; font-weight: 400; font-style: italic; }
 @media (max-width: 599px) { #about p, .indented { text-align: left; hyphens: manual; -webkit-hyphens: manual; } }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Sharper portrait, and photos framed so the subject stays centred */
+#home .portrait { aspect-ratio: 4 / 5; width: min(100%, 390px); background: url("portrait-hero.jpg") center top / cover no-repeat; }
+@media (max-width: 860px) { #home .portrait { width: min(68vw, 290px); } }
+.gallery.photos img { height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; }
+.gallery.photos img[src*="shanghai-"] { aspect-ratio: 3 / 4; }
+.gallery.photos figure:only-child { width: 100%; max-width: 640px; justify-self: center; }
 </style>
 </head>
 <body>
@@ -329,8 +336,8 @@ blockquote { border-left: 3px solid var(--gold); padding-left: 14px; margin-bott
 
         <h3>Shanghai, China</h3>
         <div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center;">
-            <img loading="lazy" src="shanghai-tour1.webp" alt="Shanghai Disneyland" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
-            <img loading="lazy" src="shanghai-tour2.webp" alt="Shanghai skyline at night" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
+            <img loading="lazy" src="shanghai-disneyland.jpg" alt="Shanghai Disneyland" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
+            <img loading="lazy" src="shanghai-skyline.jpg" alt="Shanghai skyline at night" style="width:100%; max-width:600px; border-radius:10px; margin-bottom:15px;">
         </div>
     </div>
 
