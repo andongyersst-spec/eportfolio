@@ -275,6 +275,22 @@ blockquote { border-left: 3px solid var(--gold); padding-left: 14px; margin-bott
 .gallery.photos img { height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; }
 .gallery.photos img[src*="shanghai-"] { aspect-ratio: 3 / 4; }
 .gallery.photos figure:only-child { width: 100%; max-width: 640px; justify-self: center; }
+
+/* Journey timeline and scroll reveal */
+#home.active { flex-direction: column; justify-content: flex-start; }
+.hero { min-height: calc(100vh - 166px); }
+.journey { width: 100%; max-width: 760px; margin-top: 72px; text-align: left; }
+.journey h2 { text-align: center; font-size: clamp(1.5rem, 4vw, 2rem); color: var(--ink); margin-bottom: 34px; }
+.journey h2::after { content: ''; display: block; width: 56px; height: 3px; margin: 10px auto 0; background: var(--gold); }
+.timeline { list-style: none; position: relative; padding-left: 34px; }
+.timeline::before { content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--maroon), var(--gold)); }
+.timeline li { position: relative; margin-bottom: 18px; padding: 18px 22px; background: #fff; border: 1px solid #ece7e3; border-radius: 16px; box-shadow: 0 10px 30px rgba(60,20,30,0.05); }
+.timeline li::before { content: ''; position: absolute; left: -33px; top: 24px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--maroon); }
+.timeline time { font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; color: var(--maroon); }
+.timeline h3 { font-size: 1.05rem; margin: 2px 0; }
+.timeline p { font-size: 0.9rem; color: #6b6568; }
+.reveal { opacity: 0; transform: translateY(24px); }
+.reveal.in { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.7s ease; }
 </style>
 </head>
 <body>
@@ -311,6 +327,19 @@ blockquote { border-left: 3px solid var(--gold); padding-left: 14px; margin-bott
             </div>
         </div>
         <div class="portrait" role="img" aria-label="Portrait of Ryza Mae D. Martinez"></div>
+    </div>
+
+    <div class="journey">
+        <h2>My Journey</h2>
+        <ol class="timeline">
+            <li><time>2023</time><h3>Work Immersion</h3><p>Bureau of Fire Protection. First aid bandaging and CPR.</p></li>
+            <li><time>2023</time><h3>College</h3><p>BS International Tourism Management, Our Lady of Fatima University.</p></li>
+            <li><time>2024</time><h3>Flight Attendant Training</h3><p>PTC Aviation Training Center.</p></li>
+            <li><time>2025</time><h3>Cargo Practicum</h3><p>Ninoy Aquino International Airport.</p></li>
+            <li><time>2025</time><h3>International Conference</h3><p>IResCon, Shanghai, China.</p></li>
+            <li><time>2025 &ndash; 2026</time><h3>Three NC II Certificates</h3><p>Tourism Promotion, Front Office and Travel Services.</p></li>
+            <li><time>2026</time><h3>Tourism Office Practicum</h3><p>Provincial Government of Apayao.</p></li>
+        </ol>
     </div>
 </section>
 <section id="education">
@@ -784,6 +813,34 @@ blockquote { border-left: 3px solid var(--gold); padding-left: 14px; margin-bott
     top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     document.body.appendChild(top);
     window.addEventListener('scroll', () => top.classList.toggle('show', window.scrollY > 500), { passive: true });
+})();
+</script>
+<script>
+(function () {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // fade each block in as it scrolls into view
+    const seen = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        seen.unobserve(e.target);
+    }), { threshold: 0.08 });
+    document.querySelectorAll('.journey li, section:not(#home) .card, .skill-card').forEach(el => {
+        el.classList.add('reveal');
+        seen.observe(el);
+    });
+    // count the home numbers up from zero
+    document.querySelectorAll('.stats strong').forEach(el => {
+        const end = Number(el.textContent);
+        let start = null;
+        el.textContent = '0';
+        requestAnimationFrame(function step(t) {
+            start = start || t;
+            const p = Math.min((t - start) / 1200, 1);
+            el.textContent = Math.round(end * p);
+            if (p < 1) requestAnimationFrame(step);
+        });
+        setTimeout(() => el.textContent = end, 1500);
+    });
 })();
 </script>
 </body>
